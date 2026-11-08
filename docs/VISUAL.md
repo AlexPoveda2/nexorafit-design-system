@@ -67,8 +67,8 @@ Los componentes **solo** usan estos tokens; así el mismo componente funciona en
 | `ring` | negro | blanco | Anillo de foco |
 | `cta` · `cta-hover` · `cta-foreground` | rojo · rojo-oscuro · blanco | igual | Botones de compra y sección del pack |
 | `price` | rojo | rojo-vivo | Precio vigente como texto |
-| `destructive` | `#b42318` | `#b42318` | Fondo de botones destructivos |
-| `danger` · `success` · `warning` | `#b42318` · `#15803d` · `#b45309` | `#f87171` · `#4ade80` · `#fbbf24` | Texto e ícono de error, éxito y aviso |
+| `destructive` · `destructive-foreground` | `#b42318` · blanco | igual | Fondo y texto de botones destructivos (solo en un `AlertDialog`) |
+| `danger` · `success` · `warning` | `#b42318` · `#15803d` · `#b45309` | `#f87171` · `#4ade80` · `#fbbf24` | Texto e ícono de error, éxito y aviso; `danger` también es el borde de un campo con error |
 
 > **Error contra marca:** `danger` y `rojo` son rojos parecidos. Un error **siempre** lleva ícono (`CircleAlert`) y texto, y nunca se muestra como un botón relleno.
 
@@ -108,6 +108,7 @@ Casos que conviene recordar:
 
 **Escala** (`type.scale`): `hero` 48 → 96 px, `display-1` 40 → 64, `display-2` 32 → 48, `display-3` 24 → 32 y `price-lg` 40 → 56 en Bebas Neue, con `clamp()` para crecer sin saltos; `xl` 20 px (600), `lg` 18, `base` 16, `sm` 14 y `xs` 12 (500) en Inter, con los valores por defecto de Tailwind. Nada más pequeño que `xs`.
 
+- **Interlineados de Inter:** los de Tailwind v4, que `globals.css` no sobrescribe: `xs` 1,33 (16 px), `sm` 1,43 (20 px), `base` 1,5 (24 px), `lg` 1,56 (28 px) y `xl` 1,4 (28 px). `tokens.json` los documenta tal cual.
 - **Campos de formulario a 16 px (SIEMPRE).** Con menos, Safari en iPhone hace zoom al tocar el campo.
 - Números en tablas y contadores con `tabular-nums`.
 - Ancho máximo de párrafo: `max-w-prose` (unos 65 caracteres).
@@ -145,21 +146,22 @@ Escala de Tailwind (múltiplos de 4 px). Para mantener el ritmo se prefieren est
 
 | Elemento | Alto | Dónde | Capa |
 |---|---|---|---|
-| Barra superior (`Header`) | 64 px | Todo el sitio | `z-50` |
+| Barra superior (`Header`) | 56 px · 64 px desde `md` | Todo el sitio | `z-40` |
 | `BuyBar` (precio + comprar) | 64 px + área segura | `/planes/[deporte]` en celular | `z-30` |
 | Navegación inferior del panel | 64 px + área segura | `/admin/**` por debajo de `lg` | `z-40` |
 | Barra «Guardar día» | 64 px + área segura | Editor con cambios sin guardar | `z-30` |
-| Diálogos, `Sheet`, menús | — | — | `z-50` |
+| Diálogos, `Sheet`, menús | — | — | `z-50` (por encima de la barra) |
 | Avisos (`sonner`) | — | Abajo al centro en celular, abajo a la derecha en escritorio | `z-[100]` |
 
 Las barras inferiores suman `pb-[env(safe-area-inset-bottom)]` y la página agrega el mismo alto como `padding-bottom` para que no tapen contenido.
 
 ## Bordes, radios y elevación
 
-`--radius` es 8 px. De ahí salen `rounded-sm` 4 px (insignias, casillas), `rounded-md` 6 px (botones), `rounded-lg` 8 px (tarjetas, campos, imágenes en tarjetas) y `rounded-xl` 12 px (contenido de `Dialog` y `AlertDialog`); `rounded-full` para el botón ▶, avatares, puntos de estado y `Progress`.
+`--radius` es 8 px. De ahí salen `rounded-sm` 4 px (insignias, casillas), `rounded-md` 6 px (botones, pestañas), `rounded-lg` 8 px (tarjetas, campos —`Input`, `Textarea`, `SelectTrigger`—, lista de pestañas, imágenes en tarjetas) y `rounded-xl` 12 px (contenido de `Dialog` y `AlertDialog`); `rounded-full` para el botón ▶, avatares, puntos de estado y `Progress`.
 
 - El hero y las fotos de borde a borde no llevan radio.
 - **La marca es plana.** Las tarjetas se separan con `border`, no con sombra. Solo flotan con sombra `Sheet` y menús (`shadow-lg`), la lista de `Select` (`shadow-md`), la barra superior al hacer scroll (`shadow-sm`) y `BuyBar` (sombra hacia arriba, pendiente de token).
+- **En oscuro** las sombras casi no se ven y no se agregan nuevas para separar superficies (eso lo hacen `card` y `border`). Las que ya traen la barra superior (siempre oscura) y `Sheet` se quedan: son las mismas utilidades en los dos temas.
 - Borde de 1 px. 2 px solo en el foco y en la tarjeta seleccionada (el nivel elegido, `AccessCodeCard`, `CustomPlanBanner`).
 - Foco de los controles shadcn: borde `ring` y anillo de 3 px de `ring` al 50 %. El resto de elementos enfocables usa el contorno global de 2 px con 2 px de separación.
 
@@ -167,11 +169,12 @@ Las barras inferiores suman `pb-[env(safe-area-inset-bottom)]` y la página agre
 
 | Duración | Uso |
 |---|---|
+| 100 ms | Entrada y salida de `Dialog` y `AlertDialog` (fundido y zoom, valor de shadcn) |
 | 150 ms | Color y opacidad en hover y foco |
-| 200 ms | Acordeón, pestañas, aparición de avisos |
-| 300 ms | `Sheet` y diálogos |
+| 200 ms | Acordeón, pestañas, aparición de avisos, `Sheet` |
+| 300 ms | Reservado para paneles grandes o transiciones de página; hoy ningún componente base lo usa |
 
-Hoy los overlays de shadcn en nexora-fit usan 100 ms (`Dialog`, `AlertDialog`) y 200 ms (`Sheet`): ver [diferencias conocidas](ADOPCION.md#diferencias-conocidas).
+Los overlays son rápidos a propósito: un diálogo que tarda en aparecer se siente lento en el celular.
 
 - Curva `ease-out` al entrar y `ease-in` al salir.
 - **`prefers-reduced-motion` (SIEMPRE):** se quitan los desplazamientos (`motion-reduce:transition-none`), el video del hero no se reproduce solo y se queda en el `poster`, y la marca de agua cambia de lugar sin animación.

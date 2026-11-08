@@ -27,7 +27,7 @@ Cómo se comporta Nexora Fit: estados, formularios, patrones de producto, textos
 - **Etiqueta arriba y siempre visible.** El `placeholder` solo muestra un ejemplo (`NXF-XXXX-XXXX`, `tu@correo.com`). Un campo opcional lo dice en la etiqueta.
 - Campos a 16 px y 44 px de alto. Atributos de autocompletar y teclado según el dato ([Input](../components/Input/README.md)).
 - Se valida al enviar y, después del primer intento, al salir de cada campo. Un error nunca borra lo escrito.
-- **Error:** `aria-invalid="true"`, borde de error y mensaje con `CircleAlert` y `role="alert"` debajo, asociado con `aria-describedby`. Nunca solo color.
+- **Error:** `aria-invalid="true"`, borde `danger` y mensaje con `CircleAlert` y `role="alert"` debajo, asociado con `aria-describedby`. Nunca solo color.
 - Al enviar con errores, el foco va al primer campo con error.
 - Mientras se envía, el botón muestra la carga y no admite un segundo envío.
 - El captcha (Turnstile, modo `managed`) va a todo el ancho justo encima del botón y toma el tema de la sección.

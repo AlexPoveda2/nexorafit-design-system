@@ -282,7 +282,16 @@ window.NX_TOKENS = {
           "light": "#b42318",
           "dark": "#b42318"
         },
-        "usage": "Fondo de botones destructivos (anular, borrar), solo dentro de un `AlertDialog`. Texto blanco encima."
+        "usage": "Fondo de botones destructivos (anular, borrar), solo dentro de un `AlertDialog`. Texto en `destructive-foreground`. Nunca como color de error de un campo: eso es `danger`."
+      },
+      {
+        "name": "destructive-foreground",
+        "group": "Estados",
+        "value": {
+          "light": "{blanco}",
+          "dark": "{blanco}"
+        },
+        "usage": "Texto sobre `destructive`."
       },
       {
         "name": "danger",
@@ -291,7 +300,7 @@ window.NX_TOKENS = {
           "light": "#b42318",
           "dark": "#f87171"
         },
-        "usage": "Texto e ícono de error; siempre con `CircleAlert` y texto."
+        "usage": "Texto e ícono de error y borde de un campo con `aria-invalid`; siempre con `CircleAlert` y texto."
       },
       {
         "name": "success",
@@ -440,11 +449,18 @@ window.NX_TOKENS = {
         "usage": "Foco en oscuro"
       },
       {
-        "fg": "#ffffff",
+        "fg": "destructive-foreground",
         "bg": "destructive",
         "theme": "light",
         "min": 4.5,
-        "usage": "Botón `destructive` (texto blanco)"
+        "usage": "Botón `destructive`"
+      },
+      {
+        "fg": "danger",
+        "bg": "background",
+        "theme": "dark",
+        "min": 3,
+        "usage": "Borde de campo con error en oscuro"
       },
       {
         "fg": "danger",
@@ -649,19 +665,19 @@ window.NX_TOKENS = {
         "name": "sm",
         "value": "calc(var(--radius) - 4px)",
         "px": 4,
-        "usage": "Insignias y casillas."
+        "usage": "Insignias y casillas (`Checkbox`, `rounded-sm`)."
       },
       {
         "name": "md",
         "value": "calc(var(--radius) - 2px)",
         "px": 6,
-        "usage": "Botones y campos."
+        "usage": "Botones y pestañas."
       },
       {
         "name": "lg",
         "value": "var(--radius)",
         "px": 8,
-        "usage": "Tarjetas, imágenes dentro de tarjetas, diálogos, avisos."
+        "usage": "Tarjetas, campos (`Input`, `Textarea`, `SelectTrigger`), lista de pestañas, imágenes dentro de tarjetas, avisos."
       },
       {
         "name": "xl",
@@ -773,7 +789,7 @@ window.NX_TOKENS = {
       {
         "name": "sm",
         "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
-        "usage": "Barra superior al hacer scroll; pestaña activa."
+        "usage": "Barra superior al hacer scroll (también en oscuro, donde apenas se nota)."
       },
       {
         "name": "md",
@@ -783,13 +799,18 @@ window.NX_TOKENS = {
       {
         "name": "lg",
         "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-        "usage": "Elementos que flotan: `Sheet`, menús. La marca es plana: las tarjetas no llevan sombra."
+        "usage": "Elementos que flotan: `Sheet` (en los dos temas), menús. La marca es plana: las tarjetas no llevan sombra."
       }
     ]
   },
   "motion": {
     "source": "tailwind",
     "tokens": [
+      {
+        "name": "duration-overlay",
+        "value": "100ms",
+        "usage": "Entrada y salida de `Dialog` y `AlertDialog` (`duration-100`, valor de shadcn)."
+      },
       {
         "name": "duration-fast",
         "value": "150ms",
@@ -798,12 +819,12 @@ window.NX_TOKENS = {
       {
         "name": "duration-base",
         "value": "200ms",
-        "usage": "Acordeón, pestañas, aparición de avisos (`duration-200`)."
+        "usage": "Acordeón, pestañas, aparición de avisos, `Sheet` (`duration-200`)."
       },
       {
         "name": "duration-slow",
         "value": "300ms",
-        "usage": "`Sheet` y diálogos (`duration-300`)."
+        "usage": "Reservado para transiciones de página o paneles grandes (`duration-300`). Hoy ningún componente base la usa."
       },
       {
         "name": "ease-out",
@@ -835,7 +856,7 @@ window.NX_TOKENS = {
         "name": "control",
         "value": "2.75rem",
         "px": 44,
-        "usage": "Alto por defecto de botones, campos y `Select` (`h-11`); objetivo táctil mínimo."
+        "usage": "Alto por defecto de botones, campos, `Select` y lista de `Tabs` (`h-11`); objetivo táctil mínimo."
       },
       {
         "name": "control-lg",
@@ -863,9 +884,15 @@ window.NX_TOKENS = {
       },
       {
         "name": "header",
+        "value": "3.5rem",
+        "px": 56,
+        "usage": "Barra superior en celular (`h-14`)."
+      },
+      {
+        "name": "header-md",
         "value": "4rem",
         "px": 64,
-        "usage": "Barra superior (`h-16`)."
+        "usage": "Barra superior desde `md` (`md:h-16`)."
       },
       {
         "name": "bottom-bar",
@@ -916,12 +943,12 @@ window.NX_TOKENS = {
       {
         "name": "nav",
         "value": "40",
-        "usage": "Navegación inferior del panel (`z-40`)."
+        "usage": "Barra superior (`Header`) y navegación inferior del panel (`z-40`)."
       },
       {
         "name": "overlay",
         "value": "50",
-        "usage": "Barra superior, diálogos, `Sheet`, menús (`z-50`)."
+        "usage": "Diálogos, `Sheet`, menús (`z-50`): siempre por encima de la barra superior."
       },
       {
         "name": "toast",
