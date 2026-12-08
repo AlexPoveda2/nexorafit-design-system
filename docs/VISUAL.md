@@ -160,7 +160,7 @@ Las barras inferiores suman `pb-[env(safe-area-inset-bottom)]` y la página agre
 `--radius` es 8 px. De ahí salen `rounded-sm` 4 px (insignias, casillas), `rounded-md` 6 px (botones, pestañas), `rounded-lg` 8 px (tarjetas, campos —`Input`, `Textarea`, `SelectTrigger`—, lista de pestañas, imágenes en tarjetas) y `rounded-xl` 12 px (contenido de `Dialog` y `AlertDialog`); `rounded-full` para el botón ▶, avatares, puntos de estado y `Progress`.
 
 - El hero y las fotos de borde a borde no llevan radio.
-- **La marca es plana.** Las tarjetas se separan con `border`, no con sombra. Solo flotan con sombra `Sheet` y menús (`shadow-lg`), la lista de `Select` (`shadow-md`), la barra superior al hacer scroll (`shadow-sm`) y `BuyBar` (sombra hacia arriba, pendiente de token).
+- **La marca es plana.** Las tarjetas se separan con `border`, no con sombra. Solo flotan con sombra `Sheet` y menús (`shadow-lg`), la lista de `Select` (`shadow-md`), y la barra superior al hacer scroll (`shadow-sm`). `BuyBar` no lleva sombra: la separa `border-t` con fondo `background/95` y desenfoque.
 - **En oscuro** las sombras casi no se ven y no se agregan nuevas para separar superficies (eso lo hacen `card` y `border`). Las que ya traen la barra superior (siempre oscura) y `Sheet` se quedan: son las mismas utilidades en los dos temas.
 - Borde de 1 px. 2 px solo en el foco y en la tarjeta seleccionada (el nivel elegido, `AccessCodeCard`, `CustomPlanBanner`).
 - Foco de los controles shadcn: borde `ring` y anillo de 3 px de `ring` al 50 %. El resto de elementos enfocables usa el contorno global de 2 px con 2 px de separación.
@@ -212,7 +212,7 @@ Los deportes **no** se representan con íconos: se usan fotos de Sam.
 
 ## Imágenes
 
-Siempre con `next/image`, `sizes` correcto y `priority` solo en el hero. Se recortan con `object-cover`, nunca se estiran.
+Siempre con `next/image`, `sizes` correcto y `priority` solo en la imagen del LCP de cada página: el hero de la landing y la foto de `PlanHeader` en `/planes/[deporte]`. Se recortan con `object-cover`, nunca se estiran.
 
 | Imagen | Proporción | `sizes` |
 |---|---|---|

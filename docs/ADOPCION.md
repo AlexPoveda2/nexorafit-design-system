@@ -95,7 +95,7 @@ Decisiones tomadas al crear el design system (HUF-2) que cambiaron la §8.1 de `
 
 ## Diferencias conocidas
 
-Ninguna abierta. Las que había entre la spec original (`docs/webSite/design-system.md` de nexora-fit) y el código se resolvieron en la primera adopción:
+Una abierta: la insignia «Ahorra X %» (abajo, en la segunda ronda). Las que había entre la spec original (`docs/webSite/design-system.md` de nexora-fit) y el código se resolvieron en la primera adopción:
 
 | Diferencia | Se resolvió en | Resultado |
 |---|---|---|
@@ -112,7 +112,26 @@ Ninguna abierta. Las que había entre la spec original (`docs/webSite/design-sys
 | Foco shadcn (borde `ring` + anillo de 3 px al 50 %) | Spec | [VISUAL.md](VISUAL.md#bordes-radios-y-elevación) |
 | `Checkbox` con `rounded-[4px]` | Spec (y `rounded-sm` en código, mismo valor) | 4 px |
 | Interlineados de Inter | Spec | Los de Tailwind v4 ([Tipografía](VISUAL.md#tipografía)) |
-| Sin token para la sombra de `BuyBar` ni para la capa de texto sobre fotos | Pendiente | Se definen al construir `BuyBar` |
+| Sin token para la sombra de `BuyBar` | Spec (segunda ronda) | `BuyBar` no lleva sombra: `border-t` y fondo `background/95` con desenfoque |
+| Sin token para la capa de texto sobre fotos | Pendiente | Hoy es la capa de [Texto sobre fotos](VISUAL.md#imágenes) con utilidades de la paleta |
+
+### Segunda ronda: landing y página del deporte
+
+Diferencias que nexora-fit anotó al construir la landing y `/planes/[deporte]` (TF-12 a TF-15, en su `docs/webSite/design-system.md`, «Diferencias pendientes de llevar al design system»):
+
+| Componente | La spec decía | El código hace | Se resolvió en | Resultado |
+|---|---|---|---|---|
+| `PriceTag` | Tachado con `aria-label` | Texto oculto (`sr-only`) «Antes … , ahora» | Spec | [COMPONENTES.md](COMPONENTES.md#compartidos) y [Precios](UX.md#precios): los lectores ignoran `aria-label` en `<s>` |
+| `PackBanner` | Tachado en blanco al 70 % | Blanco al 100 % | Spec | Al 70 % sobre rojo da ≈ 2,9:1 y no pasa AA para texto de 18 px |
+| `SampleDayPreview` | Relleno con `blur-sm` | `blur-xs` (4 px) | Spec | [Contenido bloqueado](UX.md#contenido-bloqueado): en Tailwind v4 `blur-sm` son 8 px |
+| `PlanHeader` | `priority` solo en el hero | `priority` también en la foto de `/planes/[deporte]` | Spec | [Imágenes](VISUAL.md#imágenes): `priority` en la imagen del LCP de cada página |
+| `BuyBar` | Sombra hacia arriba (pendiente de token) | `border-t` y `background/95` con desenfoque, sin sombra | Spec | [Elevación](VISUAL.md#bordes-radios-y-elevación): la marca es plana y no se agregan sombras sin token |
+| `BuyBar`, enlace al pack | `link` (subrayado solo en hover) | Subrayado siempre, se quita en hover; 44 px de alto | Spec | Fuera de un párrafo, sin subrayado no se distingue del texto |
+| `PriceTag` y `PackBanner` | Insignia `cta` «Ahorra X %» cuando hay tachado | No la muestra | **Código (abierta)** | La spec se queda; nexora-fit la agrega derivando el porcentaje de `price_cop` y `full_price_cop` ([nexora-fit#115](https://github.com/AlexPoveda2/nexora-fit/issues/115)) |
+
+Nota de implementación, no de la spec: `cn()` de nexora-fit (`src/shared/lib/utils.ts`) registra los tamaños propios (`text-hero`, `text-display-*`, `text-price-lg`) como tamaños de fuente. Sin eso, `tailwind-merge` los toma por colores y `cn("text-display-3", "text-price")` borra el tamaño. Un token de tamaño nuevo con `source: "nexora"` se agrega también ahí.
+
+Al fusionar esto, nexora-fit quita la sección «Diferencias pendientes de llevar al design system» de su `docs/webSite/design-system.md` (o la deja solo con la insignia, apuntando aquí).
 
 Una diferencia nueva se anota aquí con su decisión (código o spec) y se cierra en el PR que la resuelve.
 
