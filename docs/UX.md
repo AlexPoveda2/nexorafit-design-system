@@ -38,7 +38,7 @@ Cómo se comporta Nexora Fit: estados, formularios, patrones de producto, textos
 
 - Siempre con `formatCop()`: `$ 160.000`, sin decimales.
 - El front no calcula totales: muestra los valores que entrega la API.
-- Precio vigente en `price` (con `font-display text-price-lg` cuando es grande); el tachado en `muted-foreground` con `line-through` y un `aria-label` («Antes $ 640.000»). Un precio nunca se distingue solo por color.
+- Precio vigente en `price` (con `font-display text-price-lg` cuando es grande); el tachado en `muted-foreground` con `line-through` y texto oculto (`sr-only`) que lo lee como «Antes $ 640.000, ahora $ 240.000» (`aria-label` no sirve: los lectores lo ignoran en `<s>` y en elementos sin rol interactivo). Un precio nunca se distingue solo por color.
 - Ahorro: insignia `cta` «Ahorra X %», con un porcentaje que viene de la API o se deriva de dos valores que entrega la API.
 
 ### Código de acceso
@@ -50,7 +50,7 @@ Cómo se comporta Nexora Fit: estados, formularios, patrones de producto, textos
 
 ### Contenido bloqueado
 
-- Se muestra el primer bloque real que entrega la API; el resto son barras de relleno `bg-muted` con `blur-sm`, `aria-hidden` y `select-none`. El contenido real nunca llega al navegador.
+- Se muestra el primer bloque real que entrega la API; el resto son barras de relleno `bg-muted` con `blur-xs` (4 px; en Tailwind v4 `blur-sm` son 8 px y las barras dejan de leerse como renglones), `aria-hidden` y `select-none`. El contenido real nunca llega al navegador.
 - Encima del relleno: degradado hacia `background`, `Lock` y el botón `cta` «Desbloquear el plan de Boxeo».
 
 ### Día completado

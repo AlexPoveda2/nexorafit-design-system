@@ -44,7 +44,7 @@ Viven en el `ui/` de su feature y se arman con los componentes base y los tokens
 
 | Componente | Anatomía y reglas |
 |---|---|
-| `PriceTag` | Precio en `font-display text-price-lg text-price` con `formatCop()`. Si hay precio tachado, va antes, en `text-lg text-muted-foreground line-through` con `aria-label`. Si hay ahorro, insignia `cta` «Ahorra X %» |
+| `PriceTag` | Precio en `font-display text-price-lg text-price` con `formatCop()`. Si hay precio tachado, va antes, en `text-lg text-muted-foreground line-through`, con texto oculto (`sr-only`) «Antes … , ahora» alrededor (no `aria-label`: los lectores lo ignoran en `<s>`). Si hay ahorro, insignia `cta` «Ahorra X %». `tone="on-cta"` sobre la sección roja: todo en `cta-foreground` |
 | `Captcha` | Turnstile `managed`, ancho completo en celular, justo encima del botón de enviar. Tema según la sección |
 
 ### Sitio público (`catalog`)
@@ -55,16 +55,16 @@ Viven en el `ui/` de su feature y se arman con los componentes base y los tokens
 | `About` | Texto en primera persona de Sam (`max-w-prose`), 2 o 3 fotos 4:5 y 3 cifras en `font-display text-display-2` con su etiqueta en `text-sm text-muted-foreground` |
 | `HowItWorks` | 3 pasos con número, ícono en círculo `bg-background` de 56 px, título `text-xl` y una línea |
 | `SportCards` | Foto 4:5 de borde a borde, nombre en `text-display-3`, una línea, insignia «Básico + Intermedio», `PriceTag` pequeño y `outline` «Ver plan». Toda la tarjeta es el enlace |
-| `PackBanner` | Sección `bg-cta text-cta-foreground`: «Llévate los 4 deportes», tachado en blanco al 70 %, precio en blanco y botón `default` sobre oscuro «Comprar pack completo» |
+| `PackBanner` | Sección `bg-cta text-cta-foreground`: «Llévate los 4 deportes», tachado en blanco al 100 % (al 70 % da ≈ 2,9:1 sobre rojo y no pasa AA), precio en blanco y botón `default` sobre oscuro «Comprar pack completo» |
 | `Includes` | 2 columnas desde `md`: ícono de 24 px + título + una línea |
 | `DirectAccessCta` | Sección oscura: «¿Quieres un plan hecho solo para ti?», explicación y `cta` «Hablar con Sam» |
 | `Faq` | `Accordion` de una columna, `max-w-3xl` |
-| `PlanHeader` | Foto 3:2 / 21:9 con capa, nombre en `text-display-1`, descripción de 2 o 3 líneas y viñetas «Para quién es» con `Check` |
+| `PlanHeader` | Foto 3:2 / 21:9 con capa y `priority` (es el LCP de `/planes/[deporte]`), nombre en `text-display-1`, descripción de 2 o 3 líneas y viñetas «Para quién es» con `Check` |
 | `LevelCards` | Dos tarjetas: nivel, fila «4 semanas · 3 días · 50 min» con íconos de 16 px y «Qué logras» |
 | `Syllabus` | Lista por categoría (título `text-xl`) con títulos de video y `CirclePlay` en `muted-foreground`. Solo títulos |
 | `SampleDayPreview` | Contenido bloqueado ([UX.md](UX.md#contenido-bloqueado)) |
 | `EquipmentList` | Insignias `neutral` |
-| `BuyBar` | Celular: barra fija abajo con `PriceTag` y `cta` «Comprar». Desde `lg`: tarjeta lateral `sticky top-20`. Debajo, `link` «o llévate el pack completo por $X» |
+| `BuyBar` | Celular: barra fija abajo de 64 px con `PriceTag` y `cta` «Comprar», `border-t` y fondo `background/95` con `backdrop-blur`, sin sombra. Desde `lg`: tarjeta lateral `sticky top-20`. Debajo, enlace «o llévate el pack completo por $X» subrayado siempre (se quita en hover) y de 44 px de alto: fuera de un párrafo, sin subrayado no se distingue del texto |
 
 ### Checkout
 
