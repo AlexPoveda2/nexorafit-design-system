@@ -99,7 +99,7 @@
     }
     return region;
   }
-  var TOAST_ICONS = { success: 'circle-check', info: 'info', warning: 'triangle-alert', error: 'octagon-x', loading: 'loader-circle' };
+  var TOAST_ICONS = { success: 'circle-check', info: 'info', warning: 'triangle-alert', error: 'circle-alert', loading: 'loader-circle' };
   function toast(opts) {
     var li = document.createElement('li');
     li.className = 'nx-toast';

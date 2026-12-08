@@ -33,20 +33,21 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 - Los `.woff2` de [`fonts/`](../fonts/README.md) son solo para el visor sin conexión.
 
-## Primera adopción (PR pendiente en nexora-fit)
+## Primera adopción (hecha)
 
-Hoy `globals.css` ya tiene exactamente estos valores: `npm run sync -- ../nexora-fit` responde «mismos tokens; faltan los marcadores». La adopción no cambia nada visual.
+[nexora-fit#108](https://github.com/AlexPoveda2/nexora-fit/pull/108) (rama `chore/adoptar-design-system`) hizo la primera adopción junto con esta rama del design system (`docs/ajustes-adopcion`):
 
-1. En nexora-fit, desde `develop`, una issue y su rama (por ejemplo `chore/tokens-design-system`).
-2. Clonar este repositorio al lado: `git clone git@github.com:AlexPoveda2/nexorafit-design-system.git ../nexorafit-design-system`.
-3. Desde `nexorafit-design-system`: `npm run sync -- ../nexora-fit` (debe salir con 0) y luego `npm run sync -- ../nexora-fit --write`.
-4. En nexora-fit, `git diff src/app/globals.css` debe mostrar **solo** las dos líneas de los marcadores. Si muestra algo más, parar: alguien cambió tokens a mano y hay que llevar ese cambio primero a `tokens.json`.
-5. Cambiar el comentario sobre `@import "shadcn/tailwind.css"` para que apunte a este repositorio en vez de a `docs/webSite/design-system.md §9`.
-6. Reemplazar `docs/webSite/design-system.md` por un puntero (plantilla abajo). Su contenido ya vive aquí: §1–§8 y §14 en [VISUAL.md](VISUAL.md), §10 y §11 en [COMPONENTES.md](COMPONENTES.md) y `components/`, §12, §13 y §16 en [UX.md](UX.md), §9 y §15 en este documento.
-7. En `docs/guia-desarrollo-front.md` §8.1, cambiar el enlace a `design-system.md` por este repositorio y dejar el bloque CSS de ejemplo como referencia histórica o quitarlo. En `CLAUDE.md`, agregar una línea: «Design system (tokens y specs): repo `nexorafit-design-system`; no editar tokens en `globals.css` a mano».
-8. Los comentarios de `src/shared/ui/` que citan «design system §10.1», «§10.4», etc. (`accordion`, `badge`, `button`, `card`, `empty-state`, `error-state`, `footer`, `header`, `input`, `sonner`) pasan a citar la spec: `nexorafit-design-system/components/Button/README.md`. Puede hacerse en este PR o al tocar cada archivo.
-9. `make check`, revisión en el navegador a 360, 768 y 1280 px (sin cambios esperados) y PR contra `develop`: `chore(ui): sincronizar tokens desde nexorafit-design-system`.
-10. Opcional: un paso de CI en nexora-fit que clone este repositorio (es público) y corra `npm run sync -- <nexora-fit>` sin `--write`, para que nadie edite el bloque a mano.
+- `npm run sync -- <nexora-fit> --write` agregó los marcadores al bloque de `globals.css` (antes respondía «mismos tokens; faltan los marcadores») y el token nuevo `destructive-foreground`. Desde ahí `npm run sync -- ../nexora-fit` sin `--write` debe salir con 0.
+- `docs/webSite/design-system.md` es el puntero de abajo; la §8.1 de `guia-desarrollo-front.md` y `CLAUDE.md` apuntan a este repositorio; los comentarios de `src/shared/ui/` citan las specs.
+- Las [diferencias conocidas](#diferencias-conocidas) quedaron resueltas: las de accesibilidad e idioma en el código de nexora-fit y las menores en las specs de aquí.
+- **Sin paso de CI todavía.** Este repositorio pasa a privado, así que la CI de nexora-fit no puede clonarlo sin una credencial (deploy key o token de solo lectura). Cuando exista, un job que clone este repositorio y corra `npm run sync -- <nexora-fit>` sin `--write`.
+
+Los pasos que siguió, por si hay que repetirlos en otro consumidor:
+
+1. Desde este repositorio: `npm run sync -- ../nexora-fit` (debe salir con 0) y luego `npm run sync -- ../nexora-fit --write`.
+2. `git diff src/app/globals.css` debe mostrar **solo** los marcadores (y los tokens nuevos, si los hay). Si muestra algo más, alguien cambió tokens a mano: ese cambio va primero a `tokens.json`.
+3. Reemplazar la copia local de la spec por un puntero (plantilla abajo) y cambiar las referencias en la guía, `CLAUDE.md` y los comentarios.
+4. `make check`, revisión en el navegador a 360, 768 y 1280 px y PR contra `develop`.
 
 Plantilla para `docs/webSite/design-system.md`:
 
@@ -94,25 +95,31 @@ Decisiones tomadas al crear el design system (HUF-2) que cambiaron la §8.1 de `
 
 ## Diferencias conocidas
 
-Diferencias entre la spec original (`docs/webSite/design-system.md`) y lo que hoy hace nexora-fit. Los **tokens** coinciden byte a byte; esto es uso y componentes. Las specs de `components/` describen lo que está en nexora-fit; cada punto necesita una decisión: ajustar el código o ajustar la regla.
+Ninguna abierta. Las que había entre la spec original (`docs/webSite/design-system.md` de nexora-fit) y el código se resolvieron en la primera adopción:
 
-- **`Input`, `Textarea` y `SelectTrigger` usan `rounded-lg` (8 px)**; la spec pedía `rounded-md` (6 px) para botones y campos.
-- **Error de campo en `destructive`, no en `danger`.** `aria-invalid` pinta el borde con `destructive` (en oscuro al 50 %), mientras la spec dice «borde `danger`». En oscuro, `danger` es `#f87171` y `destructive` sigue en `#b42318`.
-- **`Tabs`:** la lista mide 32 px (`h-8`), por debajo del objetivo táctil de 44 px, y la pestaña activa es `background` con sombra (o subrayado `foreground` en `line`), no `primary` como dice la spec.
-- **`Dialog` y `AlertDialog` usan `rounded-xl` (12 px)**; la spec pedía `rounded-lg`. Sus animaciones duran 100 ms y la de `Sheet` 200 ms; la spec pide 300 ms.
-- **Botón de cerrar de `Dialog` y `Sheet` con texto accesible en inglés** («Close»); debe ser «Cerrar».
-- **`Header`:** 64 px siempre (la spec: 56 px en celular, 64 px desde `md`), `z-50` (la spec: `z-40`), fondo sólido en vez de `bg-background/95` con desenfoque (el propio código explica que la versión transparente es de la landing), y usa `Button size="sm"` (36 px) en celular, que la spec prohíbe. El logo está escrito en mayúsculas («NEXORA FIT»), contra la regla de escribir en minúsculas normales para Bebas Neue.
-- **`Toaster`:** el error usa `OctagonX`; el mapa de íconos dice `CircleAlert` para errores.
-- **Sombras en oscuro:** la spec dice «en el tema oscuro no hay sombras», pero el `Header` (oscuro) suma `shadow-sm` al hacer scroll y `Sheet` lleva `shadow-lg` en los dos temas.
-- **Foco:** los controles shadcn quitan el contorno global y usan borde `ring` + anillo de 3 px al 50 %; la spec describe un anillo de 2 px con 2 px de separación.
-- **`destructive` usa `text-white`**, un color fuera de los tokens; no hay `destructive-foreground`.
-- **`Checkbox` usa `rounded-[4px]`**, un valor arbitrario igual a `rounded-sm`.
-- **Interlineados de la escala de Inter:** la spec dice `sm` 1,45, `lg` 1,6 y `xs` 1,4, pero `globals.css` no los define y Tailwind usa 1,43, 1,56 y 1,33. `tokens.json` sigue a `globals.css`.
-- **Sin token para la sombra hacia arriba de `BuyBar`** ni para la capa del texto sobre fotos: se definen al construir esos componentes.
+| Diferencia | Se resolvió en | Resultado |
+|---|---|---|
+| `Tabs`: lista de 32 px y activa en `background` con sombra | Código | Pestañas de 44 px (`min-h-11`); activa en `primary` ([Tabs](../components/Tabs/README.md)) |
+| `Header`: 64 px siempre, `z-50`, botón `sm` en celular, logo en mayúsculas | Código | 56 px en celular y 64 px desde `md`, `z-40`, botón de 44 px, logo «Nexora Fit» ([Header](../components/Header/README.md)) |
+| `Header`: fondo sólido en vez de `bg-background/95` con desenfoque | Spec | Fondo sólido; la variante transparente es de la landing |
+| Error de campo en `destructive` | Código | Borde y anillo `danger` en todos los controles con `aria-invalid` |
+| Botón de cerrar en inglés («Close») | Código | «Cerrar» en `Dialog`, `Sheet` y `DialogFooter` |
+| `destructive` con `text-white` | Código y token | Token `destructive-foreground` |
+| `Toaster`: error con `OctagonX` | Código | `CircleAlert` |
+| Campos en `rounded-lg` (8 px) · `Dialog` y `AlertDialog` en `rounded-xl` (12 px) | Spec | [VISUAL.md](VISUAL.md#bordes-radios-y-elevación) |
+| Overlays en 100 ms (`Dialog`, `AlertDialog`) y 200 ms (`Sheet`) | Spec | [Movimiento](VISUAL.md#movimiento) y token `duration-overlay` |
+| Sombras en oscuro (`Header`, `Sheet`) | Spec | Excepción documentada: no se agregan sombras nuevas en oscuro |
+| Foco shadcn (borde `ring` + anillo de 3 px al 50 %) | Spec | [VISUAL.md](VISUAL.md#bordes-radios-y-elevación) |
+| `Checkbox` con `rounded-[4px]` | Spec (y `rounded-sm` en código, mismo valor) | 4 px |
+| Interlineados de Inter | Spec | Los de Tailwind v4 ([Tipografía](VISUAL.md#tipografía)) |
+| Sin token para la sombra de `BuyBar` ni para la capa de texto sobre fotos | Pendiente | Se definen al construir `BuyBar` |
+
+Una diferencia nueva se anota aquí con su decisión (código o spec) y se cierra en el PR que la resuelve.
 
 ## Próximos pasos
 
 - **Contratos de pantalla** (`docs/ui-contracts/`): landing, página del deporte, checkout, resultado del pago, acceder, «Mis planes», día de rutina, inicio del panel, listas y detalle del panel, editor de rutinas.
 - Specs y vistas previas de `Command`, `DropdownMenu` e `InputGroup`, y de los componentes de producto que se repiten (`PriceTag`, `AccessCodeCard`, `PlanCard`, `BuyBar`, `AdminShell`).
-- Resolver las [diferencias conocidas](#diferencias-conocidas).
-- Etiquetas de versión (`v1.0.0`) cuando nexora-fit adopte el bloque, para citar la versión en cada PR de sincronización.
+- Etiqueta de versión (`v1.0.0`) al fusionar la primera adopción, para citar la versión en cada PR de sincronización.
+- Credencial de solo lectura para que la CI de nexora-fit compruebe el bloque de tokens.
+- Spec de `InputGroup` (hoy mide 32 px, por debajo del objetivo táctil).
