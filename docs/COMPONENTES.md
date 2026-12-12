@@ -75,7 +75,7 @@ Viven en el `ui/` de su feature y se arman con los componentes base y los tokens
 
 | Componente | Anatomía y reglas |
 |---|---|
-| `CheckoutForm` | Tema claro, una columna `max-w-md`: nombre, correo, WhatsApp (opcional), términos, `Captcha` y `cta lg` «Pagar $ X» a todo el ancho. Debajo, `Lock` + «Pago seguro con Wompi» |
+| `CheckoutForm` | Tema claro, una columna `max-w-md`: nombre, correo, WhatsApp (opcional), términos, `Captcha` y `cta lg` «Pagar $ X» a todo el ancho. Debajo, `Lock` + «Pago seguro con Wompi». Con sesión de alumno, el correo va fijo (`read-only`, fondo `muted`) con la ayuda «Es el correo de tu cuenta: la compra se suma a tus planes» (y «se descuenta lo que ya pagaste» si hay crédito), y debajo una fila `text-sm` `muted`: «¿Comprar con otro correo?» + botón `link` «Cerrar sesión» (44 px de alto, subrayado). Si hay crédito, la fila añade «Sin tu sesión no se descuenta lo ya pagado.». Cierra la sesión sin confirmar y recarga el checkout como visitante; mientras se abre el pago está deshabilitado, y mientras cierra, «Pagar» también |
 | `OrderSummary` | Tarjeta `muted` arriba en celular y a la derecha en `lg`: producto, qué incluye, duración del acceso, crédito en `success` y total en `PriceTag` |
 | `PaymentResult` | Un estado por pantalla, centrado, ícono de 48 px: cargando (`LoaderCircle` + «Estamos confirmando tu pago…», `aria-live="polite"`), aprobado (`CircleCheck` + `AccessCodeCard`), pendiente (`TriangleAlert` + «Te enviaremos el código a tu correo apenas se apruebe»), rechazado o expirado (`CircleAlert` + `cta` «Intentar de nuevo») |
 | `AccessCodeCard` | Código de acceso ([UX.md](UX.md#código-de-acceso)) |
