@@ -12,17 +12,22 @@
 <body class="pv-page">
 <header class="pv-intro">
   <p class="pv-src">nexora-fit · src/shared/ui/footer.tsx · <a href="../../components/Footer/README.md">Spec</a></p>
-  <p>Pie siempre oscuro: Instagram, enlaces legales, «Ya tengo código» y el año.</p>
+  <p>Pie siempre oscuro: marca, secciones de la landing, enlaces legales, Instagram y el año.</p>
 </header>
 <section class="pv">
   <h2 class="pv-t">Pie</h2>
-  <p class="pv-note" style="margin-bottom:12px">En celular, una columna centrada; desde <code class="pv-code">sm</code>, una fila.</p>
+  <p class="pv-note" style="margin-bottom:12px">Arriba la marca y las secciones (en fila desde <code class="pv-code">md</code>); abajo, separados por una línea, los legales con Instagram y el año (en fila desde <code class="pv-code">sm</code>). Cada enlace mide 44 px de alto.</p>
   <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border)">
   <footer class="nx-footer dark">
     <div class="nx-footer-inner">
-      <a href="#instagram">Instagram</a>
-      <nav class="nx-footer-nav" aria-label="Legal"><a href="#terminos">Términos</a><a href="#privacidad">Privacidad</a><a href="#reembolsos">Reembolsos</a><a href="#aviso-salud">Aviso de salud</a><a href="#acceder">Ya tengo código</a></nav>
-      <p>© 2026 Nexora Fit</p>
+      <div class="nx-footer-brand"><p class="nx-footer-logo">Nexora Fit</p><p class="nx-footer-tagline">Entrenamiento online · desde cualquier lugar</p></div>
+      <nav aria-label="Secciones"><ul class="nx-footer-nav"><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#deportes">Planes</a></li><li><a href="#contenido">Contenido</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#acceder">Ya tengo código</a></li></ul></nav>
+    </div>
+    <div class="nx-footer-bottom">
+      <div class="nx-footer-bottom-inner">
+        <nav aria-label="Legal"><ul class="nx-footer-nav"><li><a href="#terminos">Términos</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#reembolsos">Reembolsos</a></li><li><a href="#aviso-salud">Aviso de salud</a></li><li><a href="#instagram">Instagram</a></li></ul></nav>
+        <p>© 2026 Nexora Fit</p>
+      </div>
     </div>
   </footer>
   </div>

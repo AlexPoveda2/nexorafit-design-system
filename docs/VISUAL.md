@@ -21,7 +21,8 @@ No hay selector de tema: cada área tiene el suyo. Los dos temas usan los mismos
 | Área | Tema | Por qué |
 |---|---|---|
 | Sitio público | Alterna secciones oscuras y claras | Impacto en el hero y descanso en el contenido |
-| Checkout, `/acceder`, `/pago/resultado` | Claro, con la barra superior oscura | Los formularios en fondo claro transmiten confianza |
+| Checkout, `/pago/resultado` | Claro, con la barra superior oscura | Los formularios en fondo claro transmiten confianza |
+| `/acceder` | Pantalla dividida: panel oscuro con la foto del hero y el formulario en claro | El panel da la bienvenida al área del alumno; el formulario sigue en claro |
 | Área del alumno | Oscuro | Se siente como una app de entrenamiento y los videos resaltan |
 | Panel de admin | Claro, con la navegación oscura | Tablas legibles al sol en el celular |
 | Correos (los envía el back) | Claro con encabezado negro | Misma marca en «Tu acceso» |
@@ -32,16 +33,18 @@ No hay selector de tema: cada área tiene el suyo. Los dos temas usan los mismos
 |---|---|---|
 | 1 | Barra superior | Oscuro, fija |
 | 2 | Hero | Oscuro, sobre foto o video con capa |
-| 3 | Bienvenida / Sobre Sam | Claro (`background`) |
-| 4 | Cómo funciona | Claro (`muted`) |
-| 5 | Deportes | Oscuro |
-| 6 | Pack completo | **Rojo** (`cta`): la única sección roja del sitio |
-| 7 | Qué incluye | Claro |
-| 8 | Acceso directo | Oscuro |
-| 9 | Preguntas frecuentes | Claro |
+| 3 | Cómo funciona | Claro (`background`) |
+| 4 | Elige tu deporte | Claro (`muted`) con tarjetas `card` |
+| 5 | Contenido | Oscuro |
+| 6 | Precios | Claro (`background`), con la **tarjeta roja del pack** (`cta`): la única superficie roja del sitio |
+| 7 | Plan personalizado | Claro (`muted`) |
+| 8 | Preguntas frecuentes | Claro (`background`) |
+| 9 | Contacto | Oscuro en `muted` (carbón), para separarse del footer negro |
 | 10 | Footer | Oscuro |
 
-**Regla:** nunca dos secciones seguidas con el mismo fondo, salvo la barra y el hero.
+En `/pack-completo` el pack sigue siendo una sección roja a todo el ancho (`PackBanner`, su encabezado).
+
+**Regla:** nunca dos secciones seguidas con el mismo fondo, salvo la barra y el hero. Si una sección no se muestra (por ejemplo, el plan personalizado cuando el acceso directo no está a la venta), dos claras pueden quedar juntas: se acepta mientras no haya contenido de la API que las separe.
 
 ## Color
 
@@ -74,11 +77,13 @@ Los componentes **solo** usan estos tokens; así el mismo componente funciona en
 
 ### Reglas del rojo (SIEMPRE)
 
-- **Un solo botón rojo por bloque visible.** En el hero, «Ver planes» es rojo y «Quiero un plan personalizado» es secundario.
-- **Sí es rojo:** «Comprar…», «Desbloquear», «Renovar», «Completa el pack», precios, la sección del pack y la insignia «Ahorra X».
+- **Un solo botón rojo por bloque visible.** En el hero, «Ver planes» es rojo y «Cómo funciona» es `outline`. En el catálogo cada tarjeta es un bloque: cada una lleva su «Quiero este plan».
+- **Sí es rojo:** «Comprar…», «Quiero este plan», «Hablar con Sam», «Desbloquear», «Renovar», «Completa el pack», precios, la sección o tarjeta del pack y la insignia «Ahorra X».
 - **No es rojo:** «Entrar», «Guardar», «Ya tengo código», navegación, barras de progreso, casillas, pestañas, focos, íconos decorativos y casi todo el panel.
 - **En el panel**, el rojo aparece solo en los montos de venta del inicio y en «Generar link de pago».
-- Dentro de la sección roja del pack, el botón es `default` sobre oscuro (blanco con texto negro), nunca rojo sobre rojo.
+- Dentro de la sección o la tarjeta roja del pack, el botón es `default` sobre oscuro (blanco con texto negro), nunca rojo sobre rojo.
+- **Acentos que no venden (solo estos dos):** la última palabra del título del hero («atleta»), en `cta` y en `text-hero`, donde el rojo sobre negro sí pasa AA; y la raya de 24 × 2 px delante de cada antetítulo de la landing (`Eyebrow`), decorativa y con `aria-hidden`. El texto del antetítulo nunca va en rojo.
+- **No es rojo en la landing:** el contacto (va en carbón), los números de «Cómo funciona», los marcos de fotos y video y el selector de nivel.
 
 ### Contraste (WCAG 2.2 AA)
 
@@ -200,7 +205,13 @@ Los overlays son rápidos a propósito: un diálogo que tarda en aparecer se sie
 | Cualquier dispositivo | `Smartphone` |
 | Dos niveles | `Layers` |
 | Día completado | `CircleCheck` (marcado) · `Circle` (sin marcar) |
-| Plan bloqueado | `Lock` |
+| Plan bloqueado · contenido bloqueado | `Lock` |
+| Día de descanso | `Moon` |
+| Rutinas del día · tu avance (panel de `/acceder`) | `CalendarCheck` · `TrendingUp` |
+| Correo | `Mail` |
+| Día anterior · siguiente · ir a | `ArrowLeft` · `ArrowRight` |
+| Lista de lo que incluye | `Check` |
+| Instagram | `AtSign` (los íconos de marcas están en desuso en Lucide) |
 | WhatsApp / chat con Sam | `MessageCircle` |
 | Copiar · copiado | `Copy` · `Check` |
 | Mover arriba / abajo · borrar | `ChevronUp` / `ChevronDown` · `Trash2` |
@@ -217,12 +228,16 @@ Siempre con `next/image`, `sizes` correcto y `priority` solo en la imagen del LC
 | Imagen | Proporción | `sizes` |
 |---|---|---|
 | Hero | 9:16 en celular · 16:9 desde `md` | `100vw` |
-| Tarjeta de deporte | 4:5 | `(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw` |
+| Tarjeta del catálogo (landing) | 16:9 | `(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw` |
+| Tarjeta de deporte (`/pack-completo`) | 4:5 | `(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw` |
 | Encabezado del deporte | 3:2 en celular · 21:9 desde `md` | `100vw` |
-| Fotos del «Sobre mí» | 4:5 | `(min-width: 768px) 33vw, 50vw` |
+| Foto de Sam (plan personalizado) | 4:5 | `(min-width: 1152px) 420px, (min-width: 768px) 40vw, 384px` |
+| Panel de `/acceder` | Franja de 176 px en celular · media pantalla desde `lg` | `(min-width: 1024px) 50vw, 100vw` |
 | Poster de video | 16:9 | Según la rejilla de técnicas |
 
-Mientras no estén las fotos, bloques `bg-muted` con la misma proporción para que el layout no cambie.
+Mientras Sam no suba la foto de un deporte (`imageUrl` en `null`), la tarjeta del catálogo usa la foto provisional de ese deporte (`src/shared/ui/images`, por código `BOX`, `CAL`, `RUN`, `GYM`) en `grayscale`. Sin foto de respaldo, un bloque `bg-negro` con la misma proporción para que el layout no cambie.
+
+**Marco desplazado:** la foto de Sam y el video de muestra llevan detrás un bloque decorativo (`aria-hidden`) movido 12 px abajo y a la derecha: `bg-primary` en claro, borde `border-2` en oscuro. Nunca rojo.
 
 **Texto sobre fotos:** capa `bg-gradient-to-t from-negro via-negro/70 to-negro/20`, texto blanco sobre la zona más oscura. En una tarjeta de plan bloqueado la foto va en `grayscale` y `opacity-60`, pero el texto conserva su contraste.
 

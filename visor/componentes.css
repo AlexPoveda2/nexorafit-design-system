@@ -264,13 +264,24 @@ dialog.nx-sheet:not([open]) { display: none; }
 .nx-logo { font-family: var(--font-display); font-size: 24px; line-height: 32px; letter-spacing: 0.025em; text-decoration: none; }
 .nx-header-desktop { display: none; align-items: center; gap: 8px; }
 .nx-header-mobile { display: flex; align-items: center; gap: 8px; }
+.nx-header-sections { display: none; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+.nx-header-sections .nx-btn { padding: 0 12px; }
 @media (min-width: 768px) { .nx-header-inner { height: 64px; } .nx-header-desktop { display: flex; } .nx-header-mobile { display: none; } }
-.nx-footer { border-top: 1px solid var(--border); background: var(--background); color: var(--foreground); }
-.nx-footer-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 72rem; margin: 0 auto; padding: 32px 16px; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
-.nx-footer-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; }
-.nx-footer a { text-decoration: none; }
+@media (min-width: 1024px) { .nx-header-sections { display: flex; } .nx-header-planes { display: none; } }
+.nx-footer { border-top: 1px solid var(--border); background: var(--background); color: var(--foreground); font-size: 14px; line-height: 20px; }
+.nx-footer-inner { display: flex; flex-direction: column; gap: 24px; max-width: 72rem; margin: 0 auto; padding: 40px 16px; }
+.nx-footer-brand p { margin: 0; }
+.nx-footer-logo { font-family: var(--font-display); font-size: 24px; line-height: 32px; letter-spacing: 0.025em; text-transform: uppercase; }
+.nx-footer-tagline { margin-top: 4px !important; color: var(--muted-foreground); }
+.nx-footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0; padding: 0; list-style: none; color: var(--muted-foreground); }
+.nx-footer-bottom { border-top: 1px solid var(--border); }
+.nx-footer-bottom-inner { display: flex; flex-direction: column; gap: 8px; max-width: 72rem; margin: 0 auto; padding: 16px; color: var(--muted-foreground); }
+.nx-footer-bottom-inner .nx-footer-nav { gap: 0 16px; }
+.nx-footer-bottom-inner p { margin: 0; }
+.nx-footer a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: none; }
 .nx-footer a:hover { color: var(--foreground); }
-@media (min-width: 640px) { .nx-footer-inner { flex-direction: row; justify-content: space-between; } }
+@media (min-width: 640px) { .nx-footer-bottom-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
+@media (min-width: 768px) { .nx-footer-inner { flex-direction: row; align-items: flex-start; justify-content: space-between; } }
 
 /* ── Toaster (sonner) ─────────────────────────────────────────────────── */
 .nx-toaster { position: fixed; z-index: var(--z-toast); bottom: 16px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; pointer-events: none; }

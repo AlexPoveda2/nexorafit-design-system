@@ -82,7 +82,7 @@ WhatsApp, Instagram y los legales que se abren desde el checkout usan `target="_
 ## Voz y textos
 
 - **Se tutea siempre** («Revisa tu correo», «Entra con tu código»).
-- **En la landing habla Sam**, en primera persona («Entrena conmigo»). En el checkout, el área del alumno y el panel habla la plataforma, con un tono neutro y corto.
+- **En la landing habla Sam**, en primera persona («Hola, querido atleta», «Soy Sam», «Escríbeme»). En el checkout, el área del alumno y el panel habla la plataforma, con un tono neutro y corto.
 - **Botones:** verbo + objeto («Comprar plan de Boxeo», «Copiar código», «Guardar día»). Nada de «Aceptar», «OK» o «Enviar» a secas.
 - **Mayúscula solo al inicio** («Ya tengo código»). Las mayúsculas totales las pone Bebas Neue.
 - **Errores:** dicen qué pasó y qué hacer («El enlace venció o ya se usó. Pide uno nuevo.»). Salen de `error-messages.ts`, nunca del texto del servidor.
