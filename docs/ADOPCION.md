@@ -133,6 +133,23 @@ Nota de implementación, no de la spec: `cn()` de nexora-fit (`src/shared/lib/ut
 
 Al fusionar esto, nexora-fit quita la sección «Diferencias pendientes de llevar al design system» de su `docs/webSite/design-system.md` (o la deja solo con la insignia, apuntando aquí).
 
+### Tercera ronda: landing del video, `/acceder` y vista del plan
+
+Cambios que nexora-fit hizo primero en código, por pedido de Alex (issues #187, #188 y #189; PR #191, #192 y #193), y que la spec adopta:
+
+| Área | La spec decía | El código hace | Se resolvió en | Resultado |
+|---|---|---|---|---|
+| Ritmo de la landing | 10 secciones con Deportes oscuro y el pack como sección roja | Vistas del video de referencia: catálogo en `muted`, Contenido oscuro, Precios con la tarjeta roja del pack, Contacto en carbón | Spec | [Ritmo de la landing](VISUAL.md#ritmo-de-la-landing) |
+| `Hero` | `secondary` «Quiero un plan personalizado» | `outline` «Cómo funciona»; antetítulo y «Hola, querido atleta» con la última palabra en rojo | Spec | [Reglas del rojo](VISUAL.md#reglas-del-rojo-siempre): dos acentos que no venden, documentados y cerrados |
+| `About`, `DirectAccessCta` | Secciones de la landing | Ya no existen: la bienvenida pasó al hero y «Soy Sam» a `CustomPlan` | Spec | [COMPONENTES.md](COMPONENTES.md#sitio-público-catalog) |
+| `SportCards` | Tarjetas de la landing | En la landing, `PlanCatalog` + `LevelPanel`; `SportCards` queda en `/pack-completo` | Spec | [COMPONENTES.md](COMPONENTES.md#sitio-público-catalog) |
+| `Header` | Desde `md`: «Planes» y «Ya tengo código» | Desde `lg`, las cinco secciones de la landing; también en el menú del celular | Spec | [Header](../components/Header/README.md) y su vista previa |
+| `Footer` | Una fila: Instagram, legales y el año | Dos franjas: marca y secciones; legales, Instagram y el año | Spec | [Footer](../components/Footer/README.md) y su vista previa |
+| `/acceder` | Claro, formulario solo; el footer quedaba a media pantalla | Pantalla dividida con `AccessPanel`, `CodeHelp` y el footer siempre abajo | Spec | [Temas](VISUAL.md#temas-por-área) y [COMPONENTES.md](COMPONENTES.md#acceso) |
+| `LevelTabs`, `WeekAccordion` | Pestañas de nivel y una semana por ítem de acordeón | `LevelPicker`, `WeekDayNav` (todas las semanas y días a la vista), `DayPager` y `PlansProgress` | Spec | [COMPONENTES.md](COMPONENTES.md#área-del-alumno-tema-oscuro) |
+
+Pendiente de las fotos de Sam: las tarjetas del catálogo, el plan personalizado y el panel de `/acceder` usan las fotos provisionales de `src/shared/ui/images`.
+
 Una diferencia nueva se anota aquí con su decisión (código o spec) y se cierra en el PR que la resuelve.
 
 ## Próximos pasos
