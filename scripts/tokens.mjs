@@ -68,7 +68,11 @@ export function renderNexoraFit(json) {
   for (const t of json.color.tokens) L.push(`  --${t.name}: ${cssValue(t.value.light)};`);
   L.push('}', '', '/* 3. Tema oscuro: se activa con class="dark" en <section>, en el layout del alumno o en la barra */', '.dark {');
   for (const t of json.color.tokens) if (t.value.dark !== t.value.light) L.push(`  --${t.name}: ${cssValue(t.value.dark)};`);
-  L.push('}', '', '/* 4. Utilidades de Tailwind a partir de los tokens (bg-cta, text-price, text-muted-foreground…) */', '@theme inline {');
+  L.push('}');
+  for (const r of json.radius.scopes ?? []) {
+    L.push('', `/* 3b. Radio del área «${r.name}»: el \`--radius\` de toda la página mientras el área está montada */`, `${r.selector} {`, `  --radius: ${r.base};`, '}');
+  }
+  L.push('', '/* 4. Utilidades de Tailwind a partir de los tokens (bg-cta, text-price, text-muted-foreground…) */', '@theme inline {');
   for (const f of fam.filter((x) => x.nextFont)) L.push(`  --font-${f.name}: var(${f.nextFont});`);
   L.push('');
   for (const t of json.color.tokens) L.push(`  --color-${t.name}: var(--${t.name});`);
@@ -114,6 +118,7 @@ export function renderTokensCss(json, fontSrc) {
   L.push('}', '.dark {');
   for (const t of json.color.tokens) if (t.value.dark !== t.value.light) L.push(`  --${t.name}: ${cssValue(t.value.dark)};`);
   L.push('}');
+  for (const r of json.radius.scopes ?? []) L.push(`${r.selector} {${c(r.usage)}`, `  --radius: ${r.base};`, '}');
   return L.join('\n') + '\n';
 }
 

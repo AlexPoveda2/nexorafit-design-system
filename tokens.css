@@ -156,3 +156,6 @@
   --success: #4ade80;
   --warning: #fbbf24;
 }
+:root:has(.area-panel) { /* Panel de admin: bordes más redondeados (`rounded-sm` 8 px, `md` 10 px, `lg` 12 px, `xl` 16 px). `AdminShell` lleva la clase `area-panel`; con `:root:has()` también la heredan los diálogos, `Sheet`, menús y avisos, que se montan en `<body>`. */
+  --radius: 0.75rem;
+}
