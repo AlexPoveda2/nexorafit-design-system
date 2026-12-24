@@ -660,6 +660,14 @@ window.NX_TOKENS = {
   "radius": {
     "source": "nexora",
     "base": "0.5rem",
+    "scopes": [
+      {
+        "name": "panel",
+        "selector": ":root:has(.area-panel)",
+        "base": "0.75rem",
+        "usage": "Panel de admin: bordes más redondeados (`rounded-sm` 8 px, `md` 10 px, `lg` 12 px, `xl` 16 px). `AdminShell` lleva la clase `area-panel`; con `:root:has()` también la heredan los diálogos, `Sheet`, menús y avisos, que se montan en `<body>`."
+      }
+    ],
     "tokens": [
       {
         "name": "sm",

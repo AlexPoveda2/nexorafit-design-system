@@ -8,4 +8,4 @@ Botón de acción en Inter 600, 14 px (16 px en `lg`), `rounded-md`. Lo único r
 - En celular, el botón principal de un formulario o tarjeta ocupa todo el ancho: `w-full sm:w-auto`.
 - Texto: verbo + objeto, mayúscula solo al inicio («Comprar plan de Boxeo», «Copiar código»). Un botón con solo ícono lleva `aria-label`.
 - Dentro de la sección roja del pack, `default` sobre oscuro (blanco con texto negro).
-- **No:** dos `cta` en el mismo bloque visible, `cta` en «Entrar», «Guardar», navegación o casi todo el panel, `destructive` fuera de un `AlertDialog`, `sm` en celular, rojo sobre rojo, «Aceptar», «OK» o «Enviar» a secas.
+- **No:** dos `cta` en el mismo bloque visible, `cta` en «Entrar», «Guardar» o la navegación del sitio, más de una acción `cta` por pantalla del panel ([VISUAL.md](../../docs/VISUAL.md#color-en-el-panel)), `destructive` fuera de un `AlertDialog`, `sm` en celular, rojo sobre rojo, «Aceptar», «OK» o «Enviar» a secas.

@@ -79,11 +79,23 @@ Los componentes **solo** usan estos tokens; así el mismo componente funciona en
 
 - **Un solo botón rojo por bloque visible.** En el hero, «Ver planes» es rojo y «Cómo funciona» es `outline`. En el catálogo cada tarjeta es un bloque: cada una lleva su «Quiero este plan».
 - **Sí es rojo:** «Comprar…», «Quiero este plan», «Hablar con Sam», «Desbloquear», «Renovar», «Completa el pack», precios, la sección o tarjeta del pack y la insignia «Ahorra X».
-- **No es rojo:** «Entrar», «Guardar», «Ya tengo código», navegación, barras de progreso, casillas, pestañas, focos, íconos decorativos y casi todo el panel.
-- **En el panel**, el rojo aparece solo en los montos de venta del inicio y en «Generar link de pago».
+- **No es rojo:** «Entrar», «Guardar», «Ya tengo código», la navegación del sitio público y del área del alumno, barras de progreso, casillas, pestañas, focos e íconos decorativos fuera del panel.
+- **En el panel** el rojo tiene sus propias reglas: [Color en el panel](#color-en-el-panel).
 - Dentro de la sección o la tarjeta roja del pack, el botón es `default` sobre oscuro (blanco con texto negro), nunca rojo sobre rojo.
 - **Acentos que no venden (solo estos dos):** la última palabra del título del hero («atleta»), en `cta` y en `text-hero`, donde el rojo sobre negro sí pasa AA; y la raya de 24 × 2 px delante de cada antetítulo de la landing (`Eyebrow`), decorativa y con `aria-hidden`. El texto del antetítulo nunca va en rojo.
 - **No es rojo en la landing:** el contacto (va en carbón), los números de «Cómo funciona», los marcos de fotos y video y el selector de nivel.
+
+### Color en el panel
+
+Alex pidió más color en el panel y el rojo de la marca (2026-12-23). El panel no vende, así que el rojo ahí **marca y orienta**: dónde se está, qué es lo principal de la pantalla y de qué trata cada cuadro. Sigue valiendo «si todo es rojo, nada destaca».
+
+- **Navegación:** el destino activo de la barra lateral va en `cta` con texto `cta-foreground` (5,3:1). En la barra inferior del celular (oscura), en `price` (`rojo-vivo`, 5,55:1 sobre negro: el rojo base no pasa AA con texto de 12 px) con una raya `cta` de 2 px arriba. «Fit» del logo en `cta` (texto grande sobre negro, 3,96:1).
+- **Barra superior del celular:** una raya vertical `cta` de 4 × 24 px antes del título de la sección, decorativa (`aria-hidden`).
+- **Una acción principal roja por pantalla** (`cta`): la que crea o cobra («Registrar video», «Nuevo plan personalizado», «Generar link de pago», «Copiar link de pago»). Las demás, `outline` o `default`.
+- **Cuadros:** el título de un cuadro (detalle del alumno) lleva su ícono en una pastilla `cta/10` con el ícono en `cta`, decorativa. Un código que identifica el cuadro (el del deporte en Categorías) puede ir en una pastilla `cta` con texto `cta-foreground`.
+- **Avatar** del alumno: iniciales en `font-display` sobre `cta`, decorativo.
+- **Estados:** siempre con `Badge` y su tono (`success`, `warning`, `danger`); el rojo de marca nunca comunica un error ni un estado.
+- **No es rojo en el panel:** contadores (van en `muted`), selectores de vista o de nivel (activo en `primary`), montos de órdenes sueltas (rojo en un monto se lee como pérdida), texto de párrafo y bordes de tablas.
 
 ### Contraste (WCAG 2.2 AA)
 
@@ -164,6 +176,8 @@ Las barras inferiores suman `pb-[env(safe-area-inset-bottom)]` y la página agre
 
 `--radius` es 8 px. De ahí salen `rounded-sm` 4 px (insignias, casillas), `rounded-md` 6 px (botones, pestañas), `rounded-lg` 8 px (tarjetas, campos —`Input`, `Textarea`, `SelectTrigger`—, lista de pestañas, imágenes en tarjetas) y `rounded-xl` 12 px (contenido de `Dialog` y `AlertDialog`); `rounded-full` para el botón ▶, avatares, puntos de estado y `Progress`.
 
+**En el panel** el `--radius` es 12 px (`radius.scopes` en `tokens.json`, a pedido de Alex): `rounded-sm` 8 px, `rounded-md` 10 px, `rounded-lg` 12 px y `rounded-xl` 16 px. `AdminShell` lleva la clase `area-panel` y el bloque generado aplica el radio con `:root:has(.area-panel)`, así lo heredan también los diálogos, `Sheet`, menús y avisos, que se montan en `<body>`. La web pública y el área del alumno siguen en 8 px.
+
 - El hero y las fotos de borde a borde no llevan radio.
 - **La marca es plana.** Las tarjetas se separan con `border`, no con sombra. Solo flotan con sombra `Sheet` y menús (`shadow-lg`), la lista de `Select` (`shadow-md`), y la barra superior al hacer scroll (`shadow-sm`). `BuyBar` no lleva sombra: la separa `border-t` con fondo `background/95` y desenfoque.
 - **En oscuro** las sombras casi no se ven y no se agregan nuevas para separar superficies (eso lo hacen `card` y `border`). Las que ya traen la barra superior (siempre oscura) y `Sheet` se quedan: son las mismas utilidades en los dos temas.
@@ -190,7 +204,7 @@ Los overlays son rápidos a propósito: un diálogo que tarda en aparecer se sie
 `lucide-react` con trazo 2. Tamaños: 16 px (`size-4`) junto a texto `sm`, en insignias y botones; 20 px (`size-5`) en menús; 24 px (`size-6`) en listas de «Qué incluye» y estados vacíos; 32 px dentro de un círculo de 56 px en los pasos de «Cómo funciona».
 
 - Un ícono que acompaña texto lleva `aria-hidden`. Un botón con solo ícono lleva `aria-label` («Mover arriba», «Copiar código»).
-- Los íconos no van en rojo, salvo dentro de un botón `cta`.
+- Los íconos no van en rojo, salvo dentro de un botón `cta`, en la navegación activa del panel y en la pastilla del título de un cuadro del panel ([Color en el panel](#color-en-el-panel)).
 - Sin emojis en la interfaz.
 
 **Mapa de íconos** (para no elegir uno distinto en cada pantalla):
